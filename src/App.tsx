@@ -50,14 +50,18 @@ export default function App(){
       const centerOffset=()=>Math.round(window.innerWidth/2-(card.offsetLeft+card.offsetWidth/2))
       gsap.set(portrait,{autoAlpha:0,x:90,scale:.985})
       gsap.set(index,{autoAlpha:0,x:-36})
-      const entry=gsap.fromTo(card,{autoAlpha:0,x:centerOffset(),y:38,scale:.985},{autoAlpha:1,y:0,scale:1,duration:1.35,ease:'power3.out',overwrite:'auto'})
-      const float=gsap.to(card,{y:-7,duration:2.4,delay:1.6,yoyo:true,repeat:-1,ease:'sine.inOut'})
+      const entry=gsap.timeline({defaults:{ease:'power3.out'}})
+        .fromTo('.topbar',{autoAlpha:0,y:-24},{autoAlpha:1,y:0,duration:1.4},0)
+        .fromTo('.hero-circles',{autoAlpha:0,scale:.94},{autoAlpha:1,scale:1,duration:2.4},0)
+        .fromTo(card,{autoAlpha:0,x:centerOffset(),y:52,scale:.98},{autoAlpha:1,y:0,scale:1,duration:2.1,overwrite:'auto'},.15)
+        .fromTo(card.children,{autoAlpha:0,y:26},{autoAlpha:1,y:0,duration:1.25,stagger:.16,overwrite:'auto'},.55)
+      const float=gsap.to(card,{y:-7,duration:3.2,delay:2.6,yoyo:true,repeat:-1,ease:'sine.inOut'})
       const reveal=gsap.timeline({paused:true})
         .fromTo(card,{x:()=>centerOffset(),y:0,scale:1,autoAlpha:1},{x:0,y:0,scale:1,autoAlpha:1,ease:'power2.inOut',immediateRender:false},0)
         .to(portrait,{autoAlpha:()=>window.innerWidth<=900?.32:1,x:0,scale:1,ease:'power2.out'},.08)
         .to(index,{autoAlpha:1,x:0,ease:'power2.out'},.18)
         .fromTo('.hero-circles',{scale:.92,opacity:.55},{scale:1,opacity:1,ease:'none',immediateRender:false},0)
-      ScrollTrigger.create({trigger:'#hero',start:'top top',end:'+=80%',pin:true,anticipatePin:1,invalidateOnRefresh:true,onUpdate:self=>{if(self.progress>0){entry.kill();float.kill()}reveal.progress(self.progress)}})
+      ScrollTrigger.create({trigger:'#hero',start:'top top',end:'+=80%',pin:true,anticipatePin:1,invalidateOnRefresh:true,onUpdate:self=>{if(window.scrollY>40){entry.progress(1);float.kill()}reveal.progress(self.progress)}})
     }
   },root)}
   return()=>{obs.disconnect();robs.disconnect();ctx?.revert();cancelAnimationFrame(raf);lenis?.destroy()}
@@ -102,8 +106,8 @@ export default function App(){
   <section id="skills" className="section spec"><div className="wrap">
    <p className="label reveal">02 — TECHNICAL ARSENAL</p><h2 className="reveal">Specializations</h2><p className="sub reveal">Switch domains or click any technology to inspect production usage.</p>
    <div className="tabs reveal">{Object.keys(DOMAINS).map((d,i)=><button key={d} className={domain===d?'on':''} onClick={()=>setDomain(d)}>0{i+1} {d}</button>)}</div>
-   <div className="panel reveal"><h3>{DOMAINS[domain].name}</h3><p>{DOMAINS[domain].desc}</p>
-    <div className="tech-grid">{DOMAINS[domain].items.map(([n,d,s,c])=><article key={n} className="tech"><img src={logo(s,c)} alt={`${n} logo`} loading="lazy" width="42" height="42"/><div><b>{n}</b><small>{d}</small></div></article>)}</div>
+   <div key={domain} className="panel reveal in spec-panel"><h3>{DOMAINS[domain].name}</h3><p>{DOMAINS[domain].desc}</p>
+    <div className="tech-grid">{DOMAINS[domain].items.map(([n,d,s,c],i)=><article key={n} className="tech" style={{animationDelay:`${0.18+i*0.11}s`}}><img src={logo(s,c)} alt={`${n} logo`} loading="lazy" width="42" height="42"/><div><b>{n}</b><small>{d}</small></div></article>)}</div>
    </div></div><div className="torn light"/></section>
 
   <section className="section profile"><div className="wrap">
@@ -112,14 +116,15 @@ export default function App(){
    <p className="quote reveal">« Le code propre est la meilleure des défenses — chaque ligne est un indice, chaque fonction une piste. »</p>
   </div><div className="torn to-exp"/></section>
 
-  <section id="experience" className="section exp"><div className="wrap">
-   <p className="label reveal">04 — PROFESSIONAL JOURNEY</p><h2 className="reveal">Professional<br/><span className="teal">Experience</span></h2>
-   <p className="sub reveal">Where engineering knowledge becomes practical experience, real systems, and delivered solutions.</p>
+  <section id="experience" className="section exp"><div className="wrap exp-wrap">
+   <p className="label reveal">04 — PROFESSIONAL JOURNEY</p><h2 className="reveal exp-title"><span className="prof">Professional</span><br/><span className="teal">Experience</span></h2>
+   <p className="sub reveal exp-sub">Where engineering knowledge becomes practical experience, real systems, and delivered solutions.</p>
    <div className="timeline">
-    <article className="card reveal"><small>2025 — PRESENT</small><h3>YouCode | UM6P</h3><b>Full-Stack Development · 2nd year · Youssoufia</b><p>Project-based full-stack training: Java, Spring Boot, Angular, databases and software architecture.</p><div className="pills">{['Java','Spring Boot','Angular','Laravel'].map(x=><span key={x}>{x}</span>)}</div></article>
-    <article className="card dark reveal"><small>MAY — JULY 2026</small><h3>Key Intelligent Technology</h3><b>Full-Stack Intern · Technopark, Casablanca</b><p><strong>KIT Support Hub</strong> — support platform for robotic solutions: ticketing, knowledge base, community forum, reviews, feature requests, product &amp; file management, admin dashboard, and an AI assistant agent Anas built himself integrating RAG.</p><div className="pills">{['Laravel','React','PostgreSQL','Docker','AI / RAG'].map(x=><span key={x}>{x}</span>)}</div></article>
+    <div className="exp-line" aria-hidden="true"><i/><i/><i/></div>
+    <article className="card dark reveal exp-kit"><h3>Key Intelligent Technology</h3><div className="exp-role"><b>Full-Stack Intern · Technopark, Casablanca</b><small className="date-badge">MAY — JULY 2026</small></div><p className="kit-label">KIT SUPPORT HUB</p><p>Support platform for robotic solutions: ticketing, KB &amp; AI help. Ticketing &amp; support workflows with role-based access (Sanctum), REST API backend and PostgreSQL database design, knowledge base, forum, reviews, and an AI assistant agent built by Anas integrating RAG.</p><div className="pills">{['Laravel','React','PostgreSQL','Docker','AI / RAG'].map(x=><span key={x}>{x}</span>)}</div></article>
+    <article className="card reveal exp-youcode"><h3>YouCode | UM6P</h3><b className="exp-youcode-role">Full-Stack Development · 2nd year · Youssoufia</b><small className="exp-date">2025 — PRESENT</small><p>Project-based full-stack training: Java, Spring Boot, Angular, databases and software architecture.</p><div className="pills">{['Java','Spring Boot','Angular','Laravel','React'].map(x=><span key={x}>{x}</span>)}</div></article>
+    <div className="next reveal exp-next"><b>Your Next Chapter — available February 2027</b><span>Open to internship, pré-embauche and junior opportunities.</span></div>
    </div>
-   <div className="next reveal"><b>Your Next Chapter — available February 2027</b><span>Open to internship, pré-embauche and junior opportunities.</span></div>
   </div><div className="torn to-projects"/></section>
 
   <section id="projects" className="section projects">

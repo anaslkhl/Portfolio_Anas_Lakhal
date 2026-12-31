@@ -183,3 +183,62 @@ footer{padding:26px 32px;border-top:1px solid rgba(143,208,190,.25);text-align:c
  .hero-name{margin:12px 0 4px}.hero-index{gap:5px;margin:14px 0}
 }
 @media(max-width:560px){.hero-card{padding:26px 24px}.hero-card h1{font-size:2.85rem}.hero-index{gap:6px;margin:16px 0}}
+
+/* Experience — match reference, no clipped text */
+.exp{background:linear-gradient(180deg,#EEF1E8,#E3EBDD)}
+.exp .exp-wrap{max-width:none;margin:auto;padding:clamp(84px,7vw,118px) clamp(20px,3vw,56px) 118px}
+.exp-title{font-size:clamp(3.4rem,6.7vw,8rem);line-height:.96;letter-spacing:-.04em}
+.exp-title .prof{color:#CBD8C6}
+.exp-title .teal{color:#087F7E}
+.exp-sub{font-size:clamp(1.05rem,1.35vw,1.45rem);max-width:560px;margin-top:28px}
+.exp .timeline{display:grid;grid-template-columns:minmax(0,.94fr) 58px minmax(0,1.3fr);column-gap:20px;row-gap:26px;margin-top:-64px;align-items:start;position:relative}
+.exp-line{grid-column:2;grid-row:1/3;position:relative;align-self:stretch;min-height:100%}
+.exp-line:before{content:"";position:absolute;left:50%;top:18px;bottom:8px;width:3px;transform:translateX(-50%);background:#087F7E;border-radius:3px}
+.exp-line i{position:absolute;left:50%;width:46px;height:46px;border:4px solid #087F7E;border-radius:50%;background:#EEF1E8;transform:translate(-50%,-50%);z-index:2}
+.exp-line i:nth-child(1){top:86px}.exp-line i:nth-child(2){top:56%}.exp-line i:nth-child(3){top:auto;bottom:34px;transform:translate(-50%,50%)}
+.exp-kit{grid-column:3;grid-row:1;min-width:0}
+.exp-youcode{grid-column:1;grid-row:1;margin-top:238px;min-width:0;background:rgba(248,248,240,.92)}
+.exp-next{grid-column:3;grid-row:2;margin-top:0;min-width:0;display:block}
+.exp .card{border-radius:22px;padding:clamp(26px,2.6vw,44px);overflow:hidden}
+.exp .card h3{font-size:clamp(1.55rem,2vw,2.15rem);line-height:1.15;overflow-wrap:break-word}
+.exp .card p{font-size:clamp(1rem,1.15vw,1.22rem);line-height:1.55;overflow-wrap:break-word}
+.exp-role{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:10px 0 22px}
+.exp-role b{color:#A9CDBD;font-size:clamp(1rem,1.25vw,1.3rem);font-weight:500}
+.exp .date-badge{border:1px solid rgba(143,208,190,.65);border-radius:999px;padding:8px 14px;color:#F4F2E6;background:rgba(14,124,123,.28);white-space:nowrap}
+.exp .kit-label{font-family:ui-monospace,monospace;letter-spacing:.12em;color:var(--mint);font-weight:800;font-size:1rem;margin:0 0 10px}
+.exp-youcode-role{display:block;color:var(--teald);font-size:clamp(1rem,1.25vw,1.3rem);font-weight:500;margin-top:8px;line-height:1.4}
+.exp-date{display:block;margin-top:4px}
+.exp .pills{margin:24px 0 0}
+.exp-next b{display:block;font-size:clamp(1.25rem,1.8vw,1.85rem);line-height:1.25;overflow-wrap:break-word}
+.exp-next span{display:block;margin-top:8px;color:var(--muted);font-size:1.05rem}
+@media(min-width:1280px){.exp .exp-wrap{margin-left:272px;margin-right:0;padding-left:clamp(24px,4vw,76px);padding-right:clamp(28px,3.5vw,64px)}}
+@media(min-width:1600px){.exp .exp-wrap{margin-left:330px;padding-left:96px}}
+@media(max-width:1279px){.exp .timeline{margin-top:36px}.exp-youcode{margin-top:190px}}
+@media(max-width:1020px){
+ .exp .timeline{grid-template-columns:48px minmax(0,1fr);margin-top:42px;column-gap:18px}
+ .exp-line{grid-column:1;grid-row:1/4}
+ .exp-kit,.exp-youcode,.exp-next{grid-column:2;grid-row:auto;margin-top:0}
+ .exp-line i{width:38px;height:38px}.exp-line i:nth-child(1){top:70px}.exp-line i:nth-child(2){top:48%}
+}
+@media(max-width:560px){
+ .exp .exp-wrap{padding:84px 18px 104px}
+ .exp-title{font-size:clamp(2.75rem,13.5vw,3.6rem)}
+ .exp-sub{font-size:1.05rem}
+ .exp .timeline{grid-template-columns:34px minmax(0,1fr);column-gap:12px}
+ .exp-line i{width:30px;height:30px;border-width:3px}
+ .exp .card{padding:24px 20px}
+ .exp .card h3{font-size:1.45rem}
+ .exp-role{gap:10px}.exp .date-badge{white-space:normal}
+}
+@media(max-width:1500px) and (min-width:1021px){.exp-sub{max-width:438px}.exp .timeline{margin-top:-46px}}
+@media(max-width:1500px) and (min-width:1021px){.exp-sub{max-width:420px}}
+/* Specializations domain transfer: slow smooth crossfade + stagger */
+.tabs button{transition:background .65s ease,color .65s ease,transform .65s cubic-bezier(.22,1,.36,1),border-color .65s ease}
+.tabs button:hover{transform:translateY(-2px)}
+.spec-panel{animation:specPanelIn .95s cubic-bezier(.22,1,.36,1) both}
+.spec-panel>h3,.spec-panel>p{animation:specItemIn .9s cubic-bezier(.22,1,.36,1) both}
+.spec-panel>p{animation-delay:.1s}
+.spec-panel .tech{animation:specItemIn .9s cubic-bezier(.22,1,.36,1) both;will-change:transform,opacity}
+@keyframes specPanelIn{from{opacity:0;transform:translateY(22px) scale(.992)}to{opacity:1;transform:none}}
+@keyframes specItemIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.spec-panel,.spec-panel>h3,.spec-panel>p,.spec-panel .tech{animation:none!important}.tabs button{transition:none}}
