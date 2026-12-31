@@ -77,7 +77,7 @@ export default function App(){
     <div className="about-photo reveal">
      <svg className="circles orbit" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="285"/><circle cx="300" cy="300" r="225"/><circle cx="300" cy="300" r="165"/></svg>
      <svg className="flow" viewBox="0 0 600 600" aria-hidden="true"><path className="flow-path" d="M95 430 C60 300 150 120 300 80 C450 40 560 180 535 330 C515 455 390 545 260 530" fill="none"/></svg>
-     <img src="/images/about-black.webp" alt="Anas Lakhal in a black shirt" loading="lazy"/>
+     <div className="about-portrait"><img src="/images/about-black.webp" alt="Anas Lakhal in a black shirt" loading="lazy"/></div>
      <div className="about-side"><b>ANAS<br/>LAKHAL</b><span>FULL STACK DEVELOPER</span><p>Location<br/><strong>Morocco</strong></p><p>Formation<br/><strong>YouCode · UM6P</strong></p><p>Focus<br/><strong>Web Applications</strong></p></div>
     </div>
    </div><div className="torn light"/>
