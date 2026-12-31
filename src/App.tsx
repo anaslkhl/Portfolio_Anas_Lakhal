@@ -42,7 +42,23 @@ export default function App(){
   if(!reduced){ctx=gsap.context(()=>{
     gsap.utils.toArray<HTMLElement>('.parallax').forEach(el=>gsap.to(el,{yPercent:Number(el.dataset.speed||-8),ease:'none',scrollTrigger:{trigger:el.closest('section'),start:'top bottom',end:'bottom top',scrub:true}}))
     gsap.to('.flow-path',{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:'#about',start:'top 75%',end:'center center',scrub:true}})
-    gsap.to('.orbit',{rotate:360,duration:90,repeat:-1,ease:'none',transformOrigin:'50% 50%'})
+    if(document.documentElement.classList.contains('hero-intro')){
+      document.documentElement.classList.add('hero-ready')
+      const card=root.current!.querySelector<HTMLElement>('.hero-card')!
+      const portrait=root.current!.querySelector<HTMLElement>('.hero-portrait')!
+      const index=document.querySelector<HTMLElement>('.index')!
+      const centerOffset=()=>Math.round(window.innerWidth/2-(card.offsetLeft+card.offsetWidth/2))
+      gsap.set(portrait,{autoAlpha:0,x:90,scale:.985})
+      gsap.set(index,{autoAlpha:0,x:-36})
+      const entry=gsap.fromTo(card,{autoAlpha:0,x:centerOffset(),y:38,scale:.985},{autoAlpha:1,y:0,scale:1,duration:1.35,ease:'power3.out',overwrite:'auto'})
+      const float=gsap.to(card,{y:-7,duration:2.4,delay:1.6,yoyo:true,repeat:-1,ease:'sine.inOut'})
+      const reveal=gsap.timeline({paused:true})
+        .fromTo(card,{x:()=>centerOffset(),y:0,scale:1,autoAlpha:1},{x:0,y:0,scale:1,autoAlpha:1,ease:'power2.inOut',immediateRender:false},0)
+        .to(portrait,{autoAlpha:()=>window.innerWidth<=900?.32:1,x:0,scale:1,ease:'power2.out'},.08)
+        .to(index,{autoAlpha:1,x:0,ease:'power2.out'},.18)
+        .fromTo('.hero-circles',{scale:.92,opacity:.55},{scale:1,opacity:1,ease:'none',immediateRender:false},0)
+      ScrollTrigger.create({trigger:'#hero',start:'top top',end:'+=80%',pin:true,anticipatePin:1,invalidateOnRefresh:true,onUpdate:self=>{if(self.progress>0){entry.kill();float.kill()}reveal.progress(self.progress)}})
+    }
   },root)}
   return()=>{obs.disconnect();robs.disconnect();ctx?.revert();cancelAnimationFrame(raf);lenis?.destroy()}
  },[])
@@ -57,14 +73,14 @@ export default function App(){
   <section id="hero" className="hero">
    <div className="hero-circles parallax" data-speed="-6" aria-hidden="true"/>
    <div className="hero-card">
-    <h1>ANAS<br/><em>builds</em><br/>software</h1>
+    <h1>ANAS<br/><em>builds</em><span className="hero-title-line">full stack web applications</span></h1>
     <p className="hero-name">Anas Lakhal</p>
     <p>Full Stack Developer &amp; AI Integrator in Morocco. Web applications, frontend / backend — clean code, scalable architecture, production-grade delivery.</p>
     <div className="hero-index">{NAV.map(([n,r,id])=><button key={id} onClick={()=>go(id)}><b>{n}</b><i>{r}</i></button>)}</div>
     <div className="row"><button className="btn" onClick={()=>go('about')}>ENTER MY WORLD →</button><span className="avail">AVAILABLE FEB 2027</span></div>
    </div>
    <img className="hero-portrait" src="/images/hero-suit.webp" alt="Anas Lakhal in a suit" fetchPriority="high"/>
-   <div className="torn"/>
+   <div className="torn to-about"/>
   </section>
 
   <section id="about" className="about">
@@ -75,12 +91,12 @@ export default function App(){
      <div className="row"><div className="stats"><b>UM6P</b><small>YouCode</small><b>7 projects</b><small>Feb 2027</small></div><a className="btn" href="/Anas-Lakhal-CV.pdf" download>Download CV ↓</a></div>
     </div>
     <div className="about-photo reveal">
-     <svg className="circles orbit" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="285"/><circle cx="300" cy="300" r="225"/><circle cx="300" cy="300" r="165"/></svg>
+     <svg className="circles orbit" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="285"/><circle className="orbit-dash" cx="300" cy="300" r="252"/><circle cx="300" cy="300" r="225"/><circle cx="300" cy="300" r="165"/><circle className="orbit-dot" cx="300" cy="15" r="9"/><circle className="orbit-dot small" cx="525" cy="300" r="7"/><circle className="orbit-dot small" cx="300" cy="465" r="6"/></svg>
      <svg className="flow" viewBox="0 0 600 600" aria-hidden="true"><path className="flow-path" d="M95 430 C60 300 150 120 300 80 C450 40 560 180 535 330 C515 455 390 545 260 530" fill="none"/></svg>
      <div className="about-portrait"><img src="/images/about-black.webp" alt="Anas Lakhal in a black shirt" loading="lazy"/></div>
      <div className="about-side"><b>ANAS<br/>LAKHAL</b><span>FULL STACK DEVELOPER</span><p>Location<br/><strong>Morocco</strong></p><p>Formation<br/><strong>YouCode · UM6P</strong></p><p>Focus<br/><strong>Web Applications</strong></p></div>
     </div>
-   </div><div className="torn light"/>
+   </div><div className="torn to-spec"/>
   </section>
 
   <section id="skills" className="section spec"><div className="wrap">
@@ -94,7 +110,7 @@ export default function App(){
    <p className="label reveal">PERSONAL STRENGTHS</p><h2 className="reveal">Psychological<br/><em>Profile</em></h2><p className="sub reveal">The cognitive habits, ownership mindset, and collaborative rhythm I bring to every engineering team.</p>
    <div className="cards3">{PROFILE.map(([l,t,s,d])=><article key={t} className="card reveal"><small>{l}</small><span className="dot"/><h3>{t}</h3><b className="teal">{s}</b><p>{d}</p></article>)}</div>
    <p className="quote reveal">« Le code propre est la meilleure des défenses — chaque ligne est un indice, chaque fonction une piste. »</p>
-  </div></section>
+  </div><div className="torn to-exp"/></section>
 
   <section id="experience" className="section exp"><div className="wrap">
    <p className="label reveal">04 — PROFESSIONAL JOURNEY</p><h2 className="reveal">Professional<br/><span className="teal">Experience</span></h2>
@@ -104,7 +120,7 @@ export default function App(){
     <article className="card dark reveal"><small>MAY — JULY 2026</small><h3>Key Intelligent Technology</h3><b>Full-Stack Intern · Technopark, Casablanca</b><p><strong>KIT Support Hub</strong> — support platform for robotic solutions: ticketing, knowledge base, community forum, reviews, feature requests, product &amp; file management, admin dashboard, and an AI assistant agent Anas built himself integrating RAG.</p><div className="pills">{['Laravel','React','PostgreSQL','Docker','AI / RAG'].map(x=><span key={x}>{x}</span>)}</div></article>
    </div>
    <div className="next reveal"><b>Your Next Chapter — available February 2027</b><span>Open to internship, pré-embauche and junior opportunities.</span></div>
-  </div></section>
+  </div><div className="torn to-projects"/></section>
 
   <section id="projects" className="section projects">
    <svg className="skyline" viewBox="0 0 1600 420" preserveAspectRatio="none" aria-hidden="true">{Array.from({length:22},(_,i)=>{const x=i*74,w=58,h=190+((i*53)%170);return <g key={i}><rect x={x} y={420-h} width={w} height={h} fill={i%3?'#9A8B7A':'#8A7C6B'}/>{Array.from({length:14},(_,j)=><rect key={j} x={x+8+((j*17+i*7)%42)} y={420-h+18+((j*29)%(h-50))} width="7" height="10" fill="#F0643C" opacity=".85"/>)}</g>})}</svg>
@@ -128,7 +144,7 @@ export default function App(){
      </article>)}
    </div>
    <div className="controls"><button onClick={prev} aria-label="Previous project">←</button><div>{list.map((p,i)=><button key={p.name} aria-label={p.name} className={i===idx?'on':''} onClick={()=>setIdx(i)}/>)}</div><button onClick={next} aria-label="Next project">→</button></div>
-  </div><div className="torn"/></section>
+  </div><div className="torn to-academic"/></section>
 
   <section className="section academic"><div className="wrap">
    <p className="label reveal">PARCOURS SCOLAIRE</p><h2 className="reveal">Academic<br/><em>Background</em></h2>
@@ -138,7 +154,7 @@ export default function App(){
       ['EDU-03','Parcours scolaire','2023 · 2024','Baccalauréat — Sciences de la Vie et de la Terre (SVT)','SVT · Sciences · Bac']].map(([l,t,m,s,d])=><article key={l} className="card reveal"><small>{l}</small><div><h3>{t}</h3><span>{m}</span></div><div><b>{s}</b><p>{d}</p></div></article>)}
    </div>
    <p className="sub reveal">Certifications: Introduction to Java — SoloLearn · Prompt Engineering — SoloLearn</p>
-  </div></section>
+  </div><div className="torn to-contact"/></section>
 
   <section id="contact" className="contact"><div className="wrap contact-grid">
    <div className="reveal"><p className="label mint">06 — CANAL DE COMMUNICATION</p><h2>CONTACT <span>— OPEN</span></h2><p>Open to new opportunities, collaborations and interesting projects.</p>
